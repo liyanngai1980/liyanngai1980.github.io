@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同行的一年｜初信者每週讀經與禱告年表</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f4efe6;
+      --border: #e6dfd3;
+      --text: #2b2d2a;
+      --text-muted: #666861;
+      --primary: #3b5d4f;
+      --primary-light: #e8f0ec;
+      --accent: #b37d46;
+      --accent-light: #f8efe4;
+      --q1: #3b5d4f;
+      --q2: #4a6b82;
+      --q3: #8c6239;
+      --q4: #6c4f70;
+      --shadow: 0 4px 18px rgba(43, 45, 42, 0.05);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .js-only { display: none !important; }
+    .js-enabled .js-only { display: flex !important; }
+    .js-enabled .js-only-inline { display: inline-flex !important; }
+    .js-enabled .js-only-block { display: block !important; }
+    .js-only-inline, .js-only-block { display: none !important; }
+
+    /* Header */
+    header.hero {
+      background: linear-gradient(135deg, #3b5d4f 0%, #2a4339 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(42, 67, 57, 0.18);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f5efe6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.96rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .stat-box .label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.8);
+      display: block;
+    }
+
+    .stat-box .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Guide & Chart */
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-two { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.06rem;
+      color: var(--primary);
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+
+    .step-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .verse-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 110px;
+      padding: 10px 4px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .verse-bar {
+      flex: 1;
+      min-width: 3px;
+      border-radius: 3px 3px 0 0;
+      display: block;
+      text-decoration: none;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Static Quick Nav (works without JS too) */
+    .quick-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-link {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .quick-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Controls (JS enhanced) */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top, .controls-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"], input[type="date"] {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.88rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    input[type="search"] { min-width: 220px; }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Quarter Banner */
+    .quarter-banner {
+      margin: 26px 0 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border-left: 5px solid var(--primary);
+    }
+
+    .quarter-banner.q2 { border-left-color: var(--q2); }
+    .quarter-banner.q3 { border-left-color: var(--q3); }
+    .quarter-banner.q4 { border-left-color: var(--q4); }
+
+    .quarter-banner h3 { margin: 0 0 4px; font-size: 1.06rem; }
+    .quarter-banner p { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Week Cards */
+    .week-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .week-card.done {
+      border-color: #b7cfc3;
+      background: #fbfdfb;
+    }
+
+    .week-card.is-hidden {
+      display: none;
+    }
+
+    .week-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .week-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-num {
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--q1);
+    }
+
+    .q2-badge { background: var(--q2); }
+    .q3-badge { background: var(--q3); }
+    .q4-badge { background: var(--q4); }
+
+    .week-date { font-size: 0.82rem; color: var(--text-muted); }
+
+    .category-tag {
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .verse-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--accent-light);
+      color: #8c5a28;
+    }
+
+    .verse-count.short {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .week-actions {
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .week-card.done .check-pill {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .scripture-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      margin-bottom: 8px;
+    }
+
+    .scripture-ref {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .theme-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .focus-text {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .prayer-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 11px 14px;
+    }
+
+    .prayer-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .prayer-text {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #3a3832;
+    }
+
+    .notes-area { margin-top: 10px; }
+
+    .notes-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    .notes-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+      min-height: 54px;
+      background: #fff;
+      display: none;
+    }
+
+    .notes-input.open { display: block; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #2b2d2a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .container { max-width: 100%; padding: 0; }
+      header.hero { background: #fff !important; color: #000 !important; border: 1px solid #ccc; box-shadow: none; padding: 16px; }
+      header.hero p, .stat-box .label { color: #333 !important; }
+      .stat-box { border-color: #ccc; }
+      .controls-bar, .quick-nav, .copy-btn, .notes-toggle, .chart-panel { display: none !important; }
+      .grid-two { grid-template-columns: 1fr; }
+      .week-card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 10px; }
+      .quarter-banner { break-after: avoid; page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="hero-badge">52 週初信者同行讀經年表</span>
+      <h1 class="serif">同行的一年：從扎根信心到整全視野</h1>
+      <p>
+        專為陪伴初信者一起讀經而設計的年度計劃。前 13 週從少於 20 節的短篇經文出發，先穩固對神、救恩與禱告的信心；之後逐步增加篇幅，內容延伸至門徒生活、舊約見證、智慧詩篇、教會群體與永恆盼望。每週均附簡潔明確的共讀提示與建議禱文。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="label">總週數</span>
+          <span class="value">52 週（一年）</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">第一季篇幅</span>
+          <span class="value">6 – 17 節 / 週</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">第四季篇幅</span>
+          <span class="value">39 – 58 節 / 週</span>
+        </div>
+        <div class="stat-box js-only-block">
+          <span class="label">已完成進度</span>
+          <span class="value" id="heroDoneCount">0 / 52 週</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-two">
+      <section class="panel">
+        <h2>共讀小指引（建議每次 20–30 分鐘）</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div><strong>輪流朗讀經文：</strong>不用趕速度，剛開始篇幅短，可放慢讀兩遍，用筆畫下最有感覺的一句話。</div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div><strong>分享兩個問題：</strong>這段經文告訴我們「神是怎樣的一位神」？對我們「這週的生活」有什麼提醒？</div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div><strong>用建議禱文結束：</strong>初信者常不知如何開口禱告，可直接一起唸出本週禱文，再各自補上一兩句感恩或代求。</div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel chart-panel">
+        <h2>52 週經文節數漸進曲線</h2>
+        <div class="verse-bars" aria-label="每週節數變化圖表">
+          <a href="#week-1" class="verse-bar" style="height:10%;background:var(--q1)" title="第1週 詩篇 23:1-6 (6節)"></a>
+          <a href="#week-2" class="verse-bar" style="height:24%;background:var(--q1)" title="第2週 約翰福音 1:1-14 (14節)"></a>
+          <a href="#week-3" class="verse-bar" style="height:29%;background:var(--q1)" title="第3週 約翰福音 3:1-17 (17節)"></a>
+          <a href="#week-4" class="verse-bar" style="height:17%;background:var(--q1)" title="第4週 以弗所書 2:1-10 (10節)"></a>
+          <a href="#week-5" class="verse-bar" style="height:22%;background:var(--q1)" title="第5週 約翰壹書 4:7-19 (13節)"></a>
+          <a href="#week-6" class="verse-bar" style="height:19%;background:var(--q1)" title="第6週 馬太福音 6:5-15 (11節)"></a>
+          <a href="#week-7" class="verse-bar" style="height:14%;background:var(--q1)" title="第7週 詩篇 121:1-8 (8節)"></a>
+          <a href="#week-8" class="verse-bar" style="height:16%;background:var(--q1)" title="第8週 羅馬書 8:31-39 (9節)"></a>
+          <a href="#week-9" class="verse-bar" style="height:10%;background:var(--q1)" title="第9週 馬太福音 11:25-30 (6節)"></a>
+          <a href="#week-10" class="verse-bar" style="height:17%;background:var(--q1)" title="第10週 腓立比書 4:4-13 (10節)"></a>
+          <a href="#week-11" class="verse-bar" style="height:26%;background:var(--q1)" title="第11週 約翰福音 10:1-15 (15節)"></a>
+          <a href="#week-12" class="verse-bar" style="height:14%;background:var(--q1)" title="第12週 哥林多後書 5:14-21 (8節)"></a>
+          <a href="#week-13" class="verse-bar" style="height:28%;background:var(--q1)" title="第13週 詩篇 139:1-16 (16節)"></a>
+          <a href="#week-14" class="verse-bar" style="height:29%;background:var(--q2)" title="第14週 約翰福音 15:1-17 (17節)"></a>
+          <a href="#week-15" class="verse-bar" style="height:28%;background:var(--q2)" title="第15週 馬太福音 5:1-16 (16節)"></a>
+          <a href="#week-16" class="verse-bar" style="height:28%;background:var(--q2)" title="第16週 馬太福音 6:19-34 (16節)"></a>
+          <a href="#week-17" class="verse-bar" style="height:34%;background:var(--q2)" title="第17週 馬可福音 4:1-20 (20節)"></a>
+          <a href="#week-18" class="verse-bar" style="height:36%;background:var(--q2)" title="第18週 雅各書 1:2-22 (21節)"></a>
+          <a href="#week-19" class="verse-bar" style="height:36%;background:var(--q2)" title="第19週 羅馬書 12:1-21 (21節)"></a>
+          <a href="#week-20" class="verse-bar" style="height:41%;background:var(--q2)" title="第20週 路加福音 15:1-24 (24節)"></a>
+          <a href="#week-21" class="verse-bar" style="height:41%;background:var(--q2)" title="第21週 以弗所書 4:1-24 (24節)"></a>
+          <a href="#week-22" class="verse-bar" style="height:41%;background:var(--q2)" title="第22週 詩篇 119:1-24 (24節)"></a>
+          <a href="#week-23" class="verse-bar" style="height:43%;background:var(--q2)" title="第23週 歌羅西書 3:1-25 (25節)"></a>
+          <a href="#week-24" class="verse-bar" style="height:45%;background:var(--q2)" title="第24週 加拉太書 5:1-26 (26節)"></a>
+          <a href="#week-25" class="verse-bar" style="height:45%;background:var(--q2)" title="第25週 箴言 3:1-26 (26節)"></a>
+          <a href="#week-26" class="verse-bar" style="height:47%;background:var(--q2)" title="第26週 約翰福音 14:1-27 (27節)"></a>
+          <a href="#week-27" class="verse-bar" style="height:53%;background:var(--q3)" title="第27週 創世記 1:1-31 (31節)"></a>
+          <a href="#week-28" class="verse-bar" style="height:48%;background:var(--q3)" title="第28週 但以理書 6:1-28 (28節)"></a>
+          <a href="#week-29" class="verse-bar" style="height:48%;background:var(--q3)" title="第29週 創世記 45:1-28 (28節)"></a>
+          <a href="#week-30" class="verse-bar" style="height:52%;background:var(--q3)" title="第30週 列王紀上 18:17-46 (30節)"></a>
+          <a href="#week-31" class="verse-bar" style="height:53%;background:var(--q3)" title="第31週 出埃及記 14:1-31 (31節)"></a>
+          <a href="#week-32" class="verse-bar" style="height:53%;background:var(--q3)" title="第32週 使徒行傳 9:1-31 (31節)"></a>
+          <a href="#week-33" class="verse-bar" style="height:53%;background:var(--q3)" title="第33週 哥林多前書 12:1-31 (31節)"></a>
+          <a href="#week-34" class="verse-bar" style="height:57%;background:var(--q3)" title="第34週 以弗所書 5:1-33 (33節)"></a>
+          <a href="#week-35" class="verse-bar" style="height:60%;background:var(--q3)" title="第35週 使徒行傳 16:6-40 (35節)"></a>
+          <a href="#week-36" class="verse-bar" style="height:64%;background:var(--q3)" title="第36週 路加福音 10:1-37 (37節)"></a>
+          <a href="#week-37" class="verse-bar" style="height:66%;background:var(--q3)" title="第37週 約翰福音 4:1-38 (38節)"></a>
+          <a href="#week-38" class="verse-bar" style="height:69%;background:var(--q3)" title="第38週 詩篇 37:1-40 (40節)"></a>
+          <a href="#week-39" class="verse-bar" style="height:71%;background:var(--q3)" title="第39週 約翰福音 9:1-41 (41節)"></a>
+          <a href="#week-40" class="verse-bar" style="height:67%;background:var(--q4)" title="第40週 羅馬書 8:1-39 (39節)"></a>
+          <a href="#week-41" class="verse-bar" style="height:69%;background:var(--q4)" title="第41週 希伯來書 11:1-40 (40節)"></a>
+          <a href="#week-42" class="verse-bar" style="height:71%;background:var(--q4)" title="第42週 約伯記 38:1-41 (41節)"></a>
+          <a href="#week-43" class="verse-bar" style="height:74%;background:var(--q4)" title="第43週 詩篇 107:1-43 (43節)"></a>
+          <a href="#week-44" class="verse-bar" style="height:76%;background:var(--q4)" title="第44週 約翰福音 11:1-44 (44節)"></a>
+          <a href="#week-45" class="verse-bar" style="height:78%;background:var(--q4)" title="第45週 以賽亞書 52:13-55:13 (45節)"></a>
+          <a href="#week-46" class="verse-bar" style="height:79%;background:var(--q4)" title="第46週 馬太福音 25:1-46 (46節)"></a>
+          <a href="#week-47" class="verse-bar" style="height:81%;background:var(--q4)" title="第47週 使徒行傳 2:1-47 (47節)"></a>
+          <a href="#week-48" class="verse-bar" style="height:81%;background:var(--q4)" title="第48週 馬可福音 15:1-47 (47節)"></a>
+          <a href="#week-49" class="verse-bar" style="height:90%;background:var(--q4)" title="第49週 馬太福音 13:1-52 (52節)"></a>
+          <a href="#week-50" class="verse-bar" style="height:91%;background:var(--q4)" title="第50週 路加福音 24:1-53 (53節)"></a>
+          <a href="#week-51" class="verse-bar" style="height:100%;background:var(--q4)" title="第51週 哥林多前書 15:1-58 (58節)"></a>
+          <a href="#week-52" class="verse-bar" style="height:83%;background:var(--q4)" title="第52週 啟示錄 21:1-22:21 (48節)"></a>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><i class="dot" style="background:var(--q1)"></i>Q1 扎根信心 (&lt;20節)</span>
+          <span class="legend-item"><i class="dot" style="background:var(--q2)"></i>Q2 門徒成長 (16-27節)</span>
+          <span class="legend-item"><i class="dot" style="background:var(--q3)"></i>Q3 多元探索 (28-41節)</span>
+          <span class="legend-item"><i class="dot" style="background:var(--q4)"></i>Q4 整全盼望 (39-58節)</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pure HTML Anchor Navigation (works even in iCloud preview without JS) -->
+    <nav class="quick-nav" aria-label="季度快速跳轉">
+      <strong style="font-size:0.86rem;color:var(--primary);">快速跳轉：</strong>
+      <div class="quick-links">
+        <a class="quick-link" href="#q1">第一季：信心扎根 (W1–13)</a>
+        <a class="quick-link" href="#q2">第二季：生命成長 (W14–26)</a>
+        <a class="quick-link" href="#q3">第三季：多元視野 (W27–39)</a>
+        <a class="quick-link" href="#q4">第四季：整全盼望 (W40–52)</a>
+      </div>
+    </nav>
+
+    <!-- Interactive Controls (shown only when JS runs) -->
+    <section class="controls-bar js-only">
+      <div class="controls-top">
+        <div class="tabs" id="quarterTabs">
+          <button class="tab-btn active" data-quarter="all">全部 52 週</button>
+          <button class="tab-btn" data-quarter="1">第一季 (W1–13)</button>
+          <button class="tab-btn" data-quarter="2">第二季 (W14–26)</button>
+          <button class="tab-btn" data-quarter="3">第三季 (W27–39)</button>
+          <button class="tab-btn" data-quarter="4">第四季 (W40–52)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="resetProgressBtn">重設進度</button>
+          <button class="btn btn-primary" onclick="window.print()">列印 / 存成 PDF</button>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="input-group">
+          <input type="search" id="searchInput" placeholder="搜尋經卷、主題或禱文關鍵字…" />
+          <label class="toggle-label">
+            開始週日期：
+            <input type="date" id="startDateInput" />
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="unreadOnlyCheckbox" />
+            只顯示未完成
+          </label>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-text" id="progressText">0/52 (0%)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">找不到符合條件的週次，請試著更改搜尋條件或篩選項目。</div>
+
+    <main id="planContainer">
+      <!-- 第一季 -->
+      <div class="quarter-banner q1" id="q1" data-quarter-banner="1">
+        <h3 class="serif">第一季（第 1–13 週）：信心扎根與認識神</h3>
+        <p>篇幅精簡（每週 6–17 節，全數少於 20 節），聚焦天父的愛、救恩確據、禱告與在基督裡的新身分。</p>
+      </div>
+      <div class="week-list">
+        <article class="week-card" id="week-1" data-week="1" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 01 週</span>
+              <span class="week-date js-only-inline" data-week-date="1"></span>
+              <span class="category-tag">神的看顧</span>
+              <span class="verse-count short">6 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(1)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(1, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 23:1-6</span><span class="theme-title">｜耶和華是我的牧者</span></div>
+          <p class="focus-text">剛開始讀經不需要長，用六節詩篇感受神像牧人一樣看顧我們。討論：在生活哪個角落，你最需要經歷「不致缺乏」與「使我靈魂甦醒」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">親愛的天父，謝謝你作我生命的牧者。在忙碌和不安的日子裡，求你領我到可安歇的水邊，使我的心平靜下來，知道你一直與我同在。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-2" data-week="2" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 02 週</span>
+              <span class="week-date js-only-inline" data-week-date="2"></span>
+              <span class="category-tag">認識耶穌</span>
+              <span class="verse-count short">14 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(2)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(2, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 1:1-14</span><span class="theme-title">｜道成肉身住在我們中間</span></div>
+          <p class="focus-text">認識耶穌不是遙遠的宗教人物，而是創造萬物、充滿恩典和真理的神來到人間。討論：為什麼經文形容耶穌是「光照在黑暗裡」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，謝謝你來到這世界，讓我們能認識天父的心意。求你把真光照進我生命裡，使我更深明白你的恩典與真理，作神的兒女。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-3" data-week="3" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 03 週</span>
+              <span class="week-date js-only-inline" data-week-date="3"></span>
+              <span class="category-tag">救恩確據</span>
+              <span class="verse-count short">17 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(3)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(3, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 3:1-17</span><span class="theme-title">｜神愛世人與重生的生命</span></div>
+          <p class="focus-text">理解「信耶穌」不只是改進自己，而是從聖靈得著新生命；神差愛子來不是定罪，而是拯救。討論：第 16–17 節如何幫助我們消除對神的害怕？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">慈愛的天父，感謝你如此愛世人，甚至將獨生子賜給我們。謝謝你不是為了定我的罪，而是要拯救我。求你更新我的生命，使我每天確信你的愛。奉主名求，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-4" data-week="4" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 04 週</span>
+              <span class="week-date js-only-inline" data-week-date="4"></span>
+              <span class="category-tag">救恩確據</span>
+              <span class="verse-count short">10 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(4)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(4, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">以弗所書 2:1-10</span><span class="theme-title">｜本乎恩，也因著信</span></div>
+          <p class="focus-text">初信者常擔心自己「不夠好」，這十節清楚宣告得救是神白白的禮物，不是靠行為換取。討論：知道我們是神「手中的工作」，帶給你什麼安慰？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，謝謝你用白白的恩典救贖了我，不是因為我配得，而是因為你憐憫我。幫助我不再靠自己的表現換取接納，而是在你的愛中自由地行善。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-5" data-week="5" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 05 週</span>
+              <span class="week-date js-only-inline" data-week-date="5"></span>
+              <span class="category-tag">神的愛</span>
+              <span class="verse-count short">13 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(5)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(5, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰壹書 4:7-19</span><span class="theme-title">｜神就是愛，愛裡沒有懼怕</span></div>
+          <p class="focus-text">我們的愛常會枯竭，但神的愛是源頭；是他先愛了我們。討論：當心裡感到恐懼或孤單時，「我們愛，因為神先愛我們」對你有什麼意義？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">愛我的主，感謝你先愛了我。當我心裡還有擔心、害怕不被接納的時候，求你的愛充滿我，趕走一切懼怕，也教導我用溫柔去愛身邊的人。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-6" data-week="6" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 06 週</span>
+              <span class="week-date js-only-inline" data-week-date="6"></span>
+              <span class="category-tag">禱告生活</span>
+              <span class="verse-count short">11 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(6)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(6, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 6:5-15</span><span class="theme-title">｜主禱文：像孩子向天父說話</span></div>
+          <p class="focus-text">禱告不需要華麗的詞藻，耶穌親自示範如何簡潔真實地親近天父。討論：主禱文裡哪一句話最貼近你最近的需要？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">我們在天上的父，願人都尊你的名為聖，願你的國降臨。謝謝你連我們每天的飲食與軟弱都記念，教我學會饒恕別人，也常常向你敞開心禱告。奉主耶穌的名，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-7" data-week="7" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 07 週</span>
+              <span class="week-date js-only-inline" data-week-date="7"></span>
+              <span class="category-tag">信心依靠</span>
+              <span class="verse-count short">8 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(7)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(7, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 121:1-8</span><span class="theme-title">｜保護你的是耶和華</span></div>
+          <p class="focus-text">生命會有高山低谷，但創造天地的神不打盹也不睡覺，守護我們的出與入。討論：這週有什麼挑戰，你想把眼目轉向這位幫助你的神？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">創造天地的主，我的幫助從你而來。謝謝你白天黑夜都看顧保護我，不打盹也不睡覺。今天我把前面未知的路程交託給你，求你保守我的心懷意念。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-8" data-week="8" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 08 週</span>
+              <span class="week-date js-only-inline" data-week-date="8"></span>
+              <span class="category-tag">信心保障</span>
+              <span class="verse-count short">9 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(8)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(8, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">羅馬書 8:31-39</span><span class="theme-title">｜沒有任何事能使我們與神的愛隔絕</span></div>
+          <p class="focus-text">建立穩固的信心根基：連失敗、困難、環境都無法切斷神在基督裡的愛。討論：讀完這九節，什麼事曾讓你懷疑神還愛不愛你？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">全能的天父，謝謝你在基督裡給我們這麼大的保障。無論我遇到順利還是困難，軟弱還是灰心，求你提醒我：沒有任何事能使我與你的愛隔絕。奉主名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-9" data-week="9" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 09 週</span>
+              <span class="week-date js-only-inline" data-week-date="9"></span>
+              <span class="category-tag">得享安息</span>
+              <span class="verse-count short">6 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(9)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(9, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 11:25-30</span><span class="theme-title">｜到我這裡來，得享安息</span></div>
+          <p class="focus-text">信仰不是加上更多規條的重擔，而是把重擔交給柔和謙卑的耶穌。討論：目前壓在你心上、最想交給耶穌的一件重擔是什麼？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，我來到你面前，承認有時我靠自己背負太多重擔而感到疲累。謝謝你溫柔地邀請我休息，我願學你的樣式，把壓力交給你，在你裡面得安息。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-10" data-week="10" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 10 週</span>
+              <span class="week-date js-only-inline" data-week-date="10"></span>
+              <span class="category-tag">平安喜樂</span>
+              <span class="verse-count short">10 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(10)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(10, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">腓立比書 4:4-13</span><span class="theme-title">｜應當一無掛慮，凡事禱告</span></div>
+          <p class="focus-text">學習把「焦慮」轉化成「禱告與感謝」，體會神所賜出人意外的平安。討論：第 8 節列出的正向思想，能如何取代我們日常的憂慮？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">賜平安的神，謝謝你垂聽我一切的禱告。今天我把心裡的掛慮和不安卸給你，求你把超越環境的平安賜給我，讓我無論順境逆境，都靠你得力量。奉主名求，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-11" data-week="11" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 11 週</span>
+              <span class="week-date js-only-inline" data-week-date="11"></span>
+              <span class="category-tag">認識耶穌</span>
+              <span class="verse-count short">15 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(11)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(11, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 10:1-15</span><span class="theme-title">｜好牧人為羊捨命</span></div>
+          <p class="focus-text">從比喻中認識耶穌與信徒之間親密的關係——他按名叫我們，並使我們得豐盛的生命。討論：怎樣才能越來越熟悉「好牧人的聲音」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">好牧人主耶穌，謝謝你認識我、甚至為我捨命。世界上有太多嘈雜的聲音，求你幫助我辨認你的聲音，緊緊跟隨你，活出你賜的豐盛生命。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-12" data-week="12" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 12 週</span>
+              <span class="week-date js-only-inline" data-week-date="12"></span>
+              <span class="category-tag">新生命</span>
+              <span class="verse-count short">8 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(12)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(12, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">哥林多後書 5:14-21</span><span class="theme-title">｜在基督裡成為新造的人</span></div>
+          <p class="focus-text">過去的標籤與悔恨不再定義我們；在基督裡，神與我們和好，也賜下新起點。討論：成為「新造的人」後，你看待自己和他人有什麼不同？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，感謝你在耶穌裡使我與你和好，不再算我的過犯。謝謝你讓我成為新造的人，求你每天更新我的眼光，也使我成為把和好與盼望帶給別人的人。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-13" data-week="13" data-quarter="1">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num">第 13 週</span>
+              <span class="week-date js-only-inline" data-week-date="13"></span>
+              <span class="category-tag">自我價值</span>
+              <span class="verse-count short">16 節 · 短篇入門</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(13)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(13, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 139:1-16</span><span class="theme-title">｜我在母腹中已被你珍視</span></div>
+          <p class="focus-text">第一季總結：我們不是偶然存在，神完全了解我們仍深愛我們。討論：經文說「我受造奇妙可畏」，對你接納自己有什麼幫助？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">鑒察我的主，我坐下、我起來，你都曉得；連我未說出口的心事你都明白。謝謝你如此細心塑造我、珍視我。求你帶領我接下來更深認識你。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+      </div>
+
+      <!-- 第二季 -->
+      <div class="quarter-banner q2" id="q2" data-quarter-banner="2">
+        <h3 class="serif">第二季（第 14–26 週）：跟隨基督與生命成長</h3>
+        <p>篇幅溫和遞增（16–27 節），從聖言出發，學習門徒品格、勝過試煉憂慮、聖靈果子與日常生活見證。</p>
+      </div>
+      <div class="week-list">
+        <article class="week-card" id="week-14" data-week="14" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 14 週</span>
+              <span class="week-date js-only-inline" data-week-date="14"></span>
+              <span class="category-tag">親近主</span>
+              <span class="verse-count short">17 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(14)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(14, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 15:1-17</span><span class="theme-title">｜葡萄樹與枝子：常在主裡</span></div>
+          <p class="focus-text">信心扎根後，學習每天與主保持連結，就像枝子連於樹幹，自然能結出喜樂與愛的果子。討論：這週你打算用什麼小習慣「常在主裡面」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，你是真葡萄樹，我是枝子。離了你，我不能做什麼。求你修剪我生命中不需要的雜質，幫助我每天連結於你，活出有愛心與喜樂的生命。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-15" data-week="15" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 15 週</span>
+              <span class="week-date js-only-inline" data-week-date="15"></span>
+              <span class="category-tag">門徒品格</span>
+              <span class="verse-count short">16 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(15)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(15, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 5:1-16</span><span class="theme-title">｜八福與世上的鹽和光</span></div>
+          <p class="focus-text">耶穌登山寶訓的開端：天國的價值觀與世界相反，謙卑、溫柔、憐憫反而有福。討論：在你的家庭或職場裡，你可以如何成為小小的「鹽和光」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，求你塑造我有一顆謙卑、溫柔、渴望公義的心。願我的好行為不是為了炫耀自己，而是讓身邊的人看見你的美善，把榮耀歸給你。奉主名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-16" data-week="16" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 16 週</span>
+              <span class="week-date js-only-inline" data-week-date="16"></span>
+              <span class="category-tag">價值觀</span>
+              <span class="verse-count short">16 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(16)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(16, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 6:19-34</span><span class="theme-title">｜先求神的國和神的義</span></div>
+          <p class="focus-text">面對金錢、工作與明天的需要，耶穌提醒我們看飛鳥與野花，信任天父的供應。討論：有哪件「明天的事」正讓你過度操心？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，你知道我生活一切的需要。求你幫助我不被金錢和明天的憂慮捆綁，學習先尋求你的國和你的義，相信你必按時供應我。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-17" data-week="17" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 17 週</span>
+              <span class="week-date js-only-inline" data-week-date="17"></span>
+              <span class="category-tag">領受聖言</span>
+              <span class="verse-count">20 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(17)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(17, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬可福音 4:1-20</span><span class="theme-title">｜撒種的比喻：預備好土的心</span></div>
+          <p class="focus-text">同樣的聖經話語，在四種心田產生不同結果。我們要留心生活中的思慮和忙碌會不會擠住神的話。討論：你希望成為哪一種土地？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主啊，求你翻鬆我的心田，拿走裡面的硬心、淺土和荊棘般的雜念，使我成為好土，把你的話聽進去並結出美好的果實。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-18" data-week="18" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 18 週</span>
+              <span class="week-date js-only-inline" data-week-date="18"></span>
+              <span class="category-tag">信心實踐</span>
+              <span class="verse-count">21 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(18)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(18, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">雅各書 1:2-22</span><span class="theme-title">｜在試煉中得智慧，聽道也要行道</span></div>
+          <p class="focus-text">信仰不只是頭腦懂，更是在壓力中學習忍耐、勒住舌頭、並在日常實行真理。討論：最近讀經有一個什麼提醒，是你這週可以立刻去做的？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">賜智慧的神，當我遇到不如意和試煉時，求你賜我信心與忍耐，不抱怨也不動搖。幫助我不是只聽聽就算，而是勇敢在生活中行出你的話。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-19" data-week="19" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 19 週</span>
+              <span class="week-date js-only-inline" data-week-date="19"></span>
+              <span class="category-tag">更新生活</span>
+              <span class="verse-count">21 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(19)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(19, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">羅馬書 12:1-21</span><span class="theme-title">｜心意更新而變化，以善勝惡</span></div>
+          <p class="focus-text">實際的基督徒生活指南：不效法世界的標準、在教會彼此相愛、面對惡意時仍選擇良善。討論：第 9–18 節中哪一項行動最吸引你或最具挑戰？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">親愛的主，我願把我的生活當作活祭獻給你，求你天天更新我的心思意念。當遇到難相處的人或困難時，賜我力量以善勝惡，追求與人和睦。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-20" data-week="20" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 20 週</span>
+              <span class="week-date js-only-inline" data-week-date="20"></span>
+              <span class="category-tag">天父的心</span>
+              <span class="verse-count">24 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(20)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(20, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">路加福音 15:1-24</span><span class="theme-title">｜失羊、失錢與浪子回頭</span></div>
+          <p class="focus-text">耶穌用三個故事描繪天父有多渴望迷失的孩子回家——還未走近，父親就跑上前抱住他。討論：這故事如何改變你對「認錯悔改」的印象？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">慈愛的天父，謝謝你從來沒有放棄過我。無論我曾經走偏多遠，只要我轉向你，你就張開雙手接納我。謝謝你用這樣的愛迎接我回家。奉主名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-21" data-week="21" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 21 週</span>
+              <span class="week-date js-only-inline" data-week-date="21"></span>
+              <span class="category-tag">群體與更新</span>
+              <span class="verse-count">24 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(21)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(21, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">以弗所書 4:1-24</span><span class="theme-title">｜在愛中合而為一，穿上新人</span></div>
+          <p class="focus-text">認識基督徒不是獨自修行，而是在教會群體中學習謙虛、溫柔、彼此寬容，慢慢脫去舊習慣。討論：你最期待神幫助你改掉哪一個舊習慣？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，謝謝你把我們放進信仰的大家庭裡。求你幫助我與弟兄姊妹彼此寬容、保持合一，也給我力量脫去過去的壞脾氣與舊習慣，穿上像基督的新人。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-22" data-week="22" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 22 週</span>
+              <span class="week-date js-only-inline" data-week-date="22"></span>
+              <span class="category-tag">愛慕聖經</span>
+              <span class="verse-count">24 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(22)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(22, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 119:1-24</span><span class="theme-title">｜少年人用什麼潔淨他的行為？</span></div>
+          <p class="focus-text">這首詩歌讚美神話語的甘甜與引導，讀經不是交功課，而是與神對話、得著方向。討論：這半年讀經下來，聖經對你來說起了什麼變化？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主啊，求你開我的眼睛，使我看出你話語中的奇妙。願你的聖經不只是紙上的文字，而是我每天行事為人的力量和亮光。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-23" data-week="23" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 23 週</span>
+              <span class="week-date js-only-inline" data-week-date="23"></span>
+              <span class="category-tag">日常見證</span>
+              <span class="verse-count">25 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(23)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(23, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">歌羅西書 3:1-25</span><span class="theme-title">｜無論做什麼，像是給主做的</span></div>
+          <p class="focus-text">信仰涵蓋家人關係、夫妻親子與職場工作：把每一份平凡的工作都看成為主而做。討論：今天你的工作或家務，若「為主而做」會有什麼不同？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，求你讓你的平安在我的心裡作主。無論在家庭、學校還是工作崗位上，幫助我存感恩的心，盡心盡力像是為你而做。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-24" data-week="24" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 24 週</span>
+              <span class="week-date js-only-inline" data-week-date="24"></span>
+              <span class="category-tag">聖靈果子</span>
+              <span class="verse-count">26 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(24)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(24, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">加拉太書 5:1-26</span><span class="theme-title">｜基督釋放了我們，結出聖靈的果子</span></div>
+          <p class="focus-text">真正的自由不是放縱，而是透過愛心互相服事，讓聖靈在生命裡結出仁愛、喜樂、和平等九種美德。討論：九樣果子中你最渴望哪一樣？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">聖靈啊，謝謝你住在我裡面。我承認靠自己很難有長久的耐心和溫柔，求你在我裡面工作，結出仁愛、喜樂、和平、忍耐、恩慈和節制的果子。奉主名求，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-25" data-week="25" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 25 週</span>
+              <span class="week-date js-only-inline" data-week-date="25"></span>
+              <span class="category-tag">智慧書</span>
+              <span class="verse-count">26 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(25)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(25, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">箴言 3:1-26</span><span class="theme-title">｜專心仰賴耶和華，不可倚靠自己的聰明</span></div>
+          <p class="focus-text">第一次接觸舊約智慧書！學習在做決定、看重品格與金錢奉獻時，把神放在首位。討論：你最近正面對什麼需要智慧做決定的事？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">賜智慧的主，我願專心仰賴你，不單憑自己的聰明判斷。在我一切所行的事上，求你指引我的路，教導我有正直、憐憫與知足的智慧。奉主名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-26" data-week="26" data-quarter="2">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q2-badge">第 26 週</span>
+              <span class="week-date js-only-inline" data-week-date="26"></span>
+              <span class="category-tag">應許與聖靈</span>
+              <span class="verse-count">27 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(26)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(26, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 14:1-27</span><span class="theme-title">｜我就是道路、真理、生命</span></div>
+          <p class="focus-text">第二季總結：耶穌離世前給門徒的安慰，應許聖靈永遠同在，並賜下世界不能給的平安。討論：哪一句應許讓你覺得特別踏實？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，你說「你們心裡不要憂愁」，謝謝你為我們預備了通往天父的道路，也差遣聖靈保惠師一直陪伴我們。願你的平安常駐在我們心中。阿們。</p></div>
+        </article>
+      </div>
+
+      <!-- 第三季 -->
+      <div class="quarter-banner q3" id="q3" data-quarter-banner="3">
+        <h3 class="serif">第三季（第 27–39 週）：多元視角—舊約見證、智慧書與教會</h3>
+        <p>篇幅進階（28–41 節），擴展至創世記、出埃及記、先知神蹟、詩篇智慧、初期教會與肢體配搭。</p>
+      </div>
+      <div class="week-list">
+        <article class="week-card" id="week-27" data-week="27" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 27 週</span>
+              <span class="week-date js-only-inline" data-week-date="27"></span>
+              <span class="category-tag">舊約起點</span>
+              <span class="verse-count">31 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(27)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(27, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">創世記 1:1-31</span><span class="theme-title">｜起初神創造天地：受造的美好</span></div>
+          <p class="focus-text">從起初看整個人類與世界的故事：神按著自己的形像造人，並且看著一切「甚好」。討論：知道這世界和你的生命都是神精心設計的，帶來什麼感受？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">創造宇宙萬物的神，我讚美你的大能與細心。謝謝你按著你的形像創造我們，並把美好的世界託付給我們。教導我珍惜生命，也好好照顧你所造的一切。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-28" data-week="28" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 28 週</span>
+              <span class="week-date js-only-inline" data-week-date="28"></span>
+              <span class="category-tag">舊約見證</span>
+              <span class="verse-count">28 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(28)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(28, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">但以理書 6:1-28</span><span class="theme-title">｜獅子坑中的禱告與忠心</span></div>
+          <p class="focus-text">但以理在外邦高官中工作出色卻遭陷害，依然保持一天三次向神禱告的習慣。討論：在壓力或不友善的環境下，什麼能幫助我們堅守信仰原則？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">永活的神，謝謝你像保護但以理一樣看顧信靠你的人。求你幫助我在工作與學業上盡忠職守，無論環境如何改變，都不失去每天親近禱告的心。奉主名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-29" data-week="29" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 29 週</span>
+              <span class="week-date js-only-inline" data-week-date="29"></span>
+              <span class="category-tag">舊約敘事</span>
+              <span class="verse-count">28 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(29)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(29, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">創世記 45:1-28</span><span class="theme-title">｜約瑟與兄長相認：神把苦難變為祝福</span></div>
+          <p class="focus-text">被親哥哥賣掉、經歷冤獄的約瑟，最後說「不是你們差我到這裡來，乃是神差我來」。討論：回首過去，有沒有一件難事後來成為生命的轉機？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">掌管歷史的天父，雖然我無法看清生命中每一個挫折的原因，但我相信你能在破碎裡帶來醫治，甚至把苦難化為祝福。求你賜我力量去饒恕傷害過我的人。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-30" data-week="30" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 30 週</span>
+              <span class="week-date js-only-inline" data-week-date="30"></span>
+              <span class="category-tag">舊約先知</span>
+              <span class="verse-count">30 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(30)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(30, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">列王紀上 18:17-46</span><span class="theme-title">｜以利亞在迦密山：不再心持兩意</span></div>
+          <p class="focus-text">以色列人在真神與偶像巴力之間搖擺不定，神用從天降下的火顯明唯獨他是真神。討論：現代生活中有哪些「看不見的偶像」容易分散我們對神的專一？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">獨一的真神，你是有火、有能力、垂聽禱告的主。求你拿去我生命中那些取代你位置的依賴，幫助我不再心持兩意，專一敬拜跟隨你。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-31" data-week="31" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 31 週</span>
+              <span class="week-date js-only-inline" data-week-date="31"></span>
+              <span class="category-tag">拯救大能</span>
+              <span class="verse-count">31 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(31)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(31, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">出埃及記 14:1-31</span><span class="theme-title">｜過紅海：不要懼怕，只管站住</span></div>
+          <p class="focus-text">前有大海、後有追兵，神卻在看似走投無路的地方開出一條旱地。討論：當面對「進退兩難」的處境時，「只管站住，看耶和華的救恩」給你什麼提醒？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">行奇事的主，有時我面對眼前的難關會覺得無路可走。求你賜我像摩西一樣的信心，不急著驚慌逃跑，而是安靜信靠你，看見你在曠野開道路。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-32" data-week="32" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 32 週</span>
+              <span class="week-date js-only-inline" data-week-date="32"></span>
+              <span class="category-tag">初期教會</span>
+              <span class="verse-count">31 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(32)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(32, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">使徒行傳 9:1-31</span><span class="theme-title">｜掃羅歸主：沒有神不能改變的人</span></div>
+          <p class="focus-text">曾經猛烈逼迫基督徒的掃羅（保羅），在往大馬士革的路上遇見復活的耶穌而徹底改變。討論：這段故事如何鼓勵我們為還沒信主的親友禱告？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">大有憐憫的主，沒有一個人是你的恩典觸摸不到的。謝謝你改變了保羅，也改變了我。今天我特別為我身邊還未認識你的親友禱告，求你親自向他們顯現。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-33" data-week="33" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 33 週</span>
+              <span class="week-date js-only-inline" data-week-date="33"></span>
+              <span class="category-tag">教會生活</span>
+              <span class="verse-count">31 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(33)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(33, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">哥林多前書 12:1-31</span><span class="theme-title">｜一個身體，許多肢體</span></div>
+          <p class="focus-text">神賜給每個人不同的性格、才幹與恩賜，沒有人多餘，也沒有誰可以取代別人。討論：你覺得自己有哪些特質或能力，可以在人群或教會中祝福別人？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，謝謝你使我們在基督裡成為一個身體。求你幫助我不輕看自己，也不嫉妒別人的長處，而是感恩地領受你給我的特質，在群體中彼此配搭服事。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-34" data-week="34" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 34 週</span>
+              <span class="week-date js-only-inline" data-week-date="34"></span>
+              <span class="category-tag">人際倫理</span>
+              <span class="verse-count">33 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(34)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(34, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">以弗所書 5:1-33</span><span class="theme-title">｜作光明的兒女，用愛彼此順服</span></div>
+          <p class="focus-text">保羅談論言語的純潔、珍惜光陰，以及基督與教會般的夫妻與人際之愛。討論：第 15–20 節提到「要愛惜光陰」和「心被恩感歌頌主」，如何在這週實踐？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">光明的主，求你教導我分辨什麼是討你喜悅的事，珍惜你每天賜下的時間，並用智慧和恩慈對待我的家人與朋友，讓家裡充滿你的愛與敬重。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-35" data-week="35" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 35 週</span>
+              <span class="week-date js-only-inline" data-week-date="35"></span>
+              <span class="category-tag">宣教與敬拜</span>
+              <span class="verse-count">35 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(35)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(35, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">使徒行傳 16:6-40</span><span class="theme-title">｜半夜監獄裡的禱告與唱詩</span></div>
+          <p class="focus-text">福音傳到歐洲：從柔軟敞開的呂底亞，到半夜在囚牢裡唱詩讚美而讓禁卒全家信主。討論：為什麼保羅和西拉在受傷受困時還能唱詩？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主啊，求你像開啟呂底亞的心一樣，常開啟我們身邊朋友的心領受福音。也求你賜我能在不順遂的環境中依然開口讚美你，用喜樂成為別人的見證。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-36" data-week="36" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 36 週</span>
+              <span class="week-date js-only-inline" data-week-date="36"></span>
+              <span class="category-tag">使命與憐憫</span>
+              <span class="verse-count">37 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(36)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(36, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">路加福音 10:1-37</span><span class="theme-title">｜去傳平安，並作那好撒瑪利亞人</span></div>
+          <p class="focus-text">上半段講述傳福音的使命，下半段以好撒瑪利亞人的比喻教導什麼是真正的「愛鄰舍」。討論：最近誰正經過你的生活，需要你停下腳步給他一點實際的關心？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">憐憫人的主耶穌，求你不要讓我因忙碌而繞過身邊有需要的人。賜我一雙看見別人痛苦的眼睛，和一顆願意停下腳步、付出實際關懷的心。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-37" data-week="37" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 37 週</span>
+              <span class="week-date js-only-inline" data-week-date="37"></span>
+              <span class="category-tag">真實敬拜</span>
+              <span class="verse-count">38 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(37)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(37, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 4:1-38</span><span class="theme-title">｜井旁的活水與心靈誠實的敬拜</span></div>
+          <p class="focus-text">耶穌刻意繞道去見一位有五段破碎婚姻、被人排擠的婦人，給她永遠不渴的活水。討論：這故事如何顯明耶穌對邊緣人和我們過去創傷的態度？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，你比誰都更了解我內心的乾渴與過去的遺憾，你卻不羞辱我，反而把活水賜給我。求你教導我用心靈和誠實敬拜你，並分享這份重生的喜悅。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-38" data-week="38" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 38 週</span>
+              <span class="week-date js-only-inline" data-week-date="38"></span>
+              <span class="category-tag">智慧詩篇</span>
+              <span class="verse-count">40 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(38)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(38, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 37:1-40</span><span class="theme-title">｜當默然倚靠耶和華，耐性等候他</span></div>
+          <p class="focus-text">看到不義的人似乎得勢時心裡很容易不平，大衛勸勉我們把目光放長，靠主安居行善。討論：第 4–7 節四個動詞（倚靠、以神為樂、交託、默然等候）哪個最難？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">公義又信實的主，當我看到世界上有不公平或感到心急的時候，求你讓我安靜下來，不因比較而心懷不平，而是耐性等候你的時間，繼續行善。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-39" data-week="39" data-quarter="3">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q3-badge">第 39 週</span>
+              <span class="week-date js-only-inline" data-week-date="39"></span>
+              <span class="category-tag">見證成長</span>
+              <span class="verse-count">41 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(39)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(39, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 9:1-41</span><span class="theme-title">｜從前我是眼瞎的，如今能看見了</span></div>
+          <p class="focus-text">第三季總結：一個生來瞎眼的人，從說不清楚神學，只誠實分享自己的經歷，最後認出耶穌是神子而敬拜他。討論：你會如何用簡單的話向朋友分享信主後的改變？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">世界的光主耶穌，雖然我還有很多聖經真理正在學習，但我感謝你打開了我的心眼，讓我從前看不見你的愛，如今能看見了。求你使我愈來愈認識你。阿們。</p></div>
+        </article>
+      </div>
+
+      <!-- 第四季 -->
+      <div class="quarter-banner q4" id="q4" data-quarter-banner="4">
+        <h3 class="serif">第四季（第 40–52 週）：整全救贖與永恆盼望</h3>
+        <p>完整長篇（39–58 節），深探苦難中的信靠、十字架救恩、耶穌復活與新天新地的榮耀盼望。</p>
+      </div>
+      <div class="week-list">
+        <article class="week-card" id="week-40" data-week="40" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 40 週</span>
+              <span class="week-date js-only-inline" data-week-date="40"></span>
+              <span class="category-tag">整全救恩</span>
+              <span class="verse-count">39 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(40)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(40, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">羅馬書 8:1-39</span><span class="theme-title">｜重讀第八章全章：聖靈裡的得勝頌歌</span></div>
+          <p class="focus-text">還記得第 8 週只讀最後 9 節嗎？現在我們有能力讀完整章！看見「不定罪、聖靈嘆息代求、萬事互相效力」的完整畫面。討論：讀完整章比只讀最後幾節多了什麼體會？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，感謝你讓我們在基督裡不再被定罪，又有聖靈親自為我們微弱的禱告代求。我相信萬事都互相效力，要叫愛你的人得益處。我把這一生交託給你。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-41" data-week="41" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 41 週</span>
+              <span class="week-date js-only-inline" data-week-date="41"></span>
+              <span class="category-tag">信心偉人</span>
+              <span class="verse-count">40 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(41)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(41, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">希伯來書 11:1-40</span><span class="theme-title">｜信就是所望之事的實底</span></div>
+          <p class="focus-text">一口氣回顧亞伯、挪亞、亞伯拉罕、摩西等歷代信心見證人——他們並不完美，卻因信望見那不能見的神。討論：哪一位人物的故事最激勵現在的你？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">創始成終的主，謝謝你留下這麼多歷代聖徒的腳蹤激勵我們。雖然他們也曾經軟弱，卻因信靠你而走過漫長的路。求你加添我的信心，讓我也能堅定走下去。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-42" data-week="42" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 42 週</span>
+              <span class="week-date js-only-inline" data-week-date="42"></span>
+              <span class="category-tag">苦難與敬畏</span>
+              <span class="verse-count">41 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(42)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(42, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約伯記 38:1-41</span><span class="theme-title">｜神在旋風中說話：超越理解的創造主</span></div>
+          <p class="focus-text">面對生命無法解釋的苦難時，神沒有直接給約伯一張原因清單，而是帶他看見宇宙的宏偉與神的智慧。討論：為什麼「認識神是誰」有時比「找到所有答案」更帶來平安？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">全智全能的創造主，當生命出現我無法理解的苦難與疑問時，承認我的眼界有限。求你使我在敬畏中安靜，相信連宇宙星辰和動物都細心看顧的你，絕不會忘記我。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-43" data-week="43" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 43 週</span>
+              <span class="week-date js-only-inline" data-week-date="43"></span>
+              <span class="category-tag">感恩讚美</span>
+              <span class="verse-count">43 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(43)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(43, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">詩篇 107:1-43</span><span class="theme-title">｜你們要稱謝耶和華，因他本為善</span></div>
+          <p class="focus-text">詩篇描繪四種困境（迷途、囚禁、病痛、風浪）中的人呼求神，神都垂聽拯救。討論：回想今年至今，神曾把你從哪一種低谷中拉出來？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">慈愛永遠長存的神，我要為你這一年在我生命中的恩典獻上感謝。無論我在迷惘、軟弱或風浪中向你呼求，你都垂聽我的聲音。願我一生常常數算你的恩惠。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-44" data-week="44" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 44 週</span>
+              <span class="week-date js-only-inline" data-week-date="44"></span>
+              <span class="category-tag">勝過死亡</span>
+              <span class="verse-count">44 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(44)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(44, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">約翰福音 11:1-44</span><span class="theme-title">｜我是復活，我是生命（拉撒路復活）</span></div>
+          <p class="focus-text">耶穌在好友墳前「哭了」，他真心體恤我們的傷痛，同時擁有勝過死亡的權柄。討論：看見「耶穌哭了」與呼喚死人出來，你看見耶穌怎樣的性情？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">復活與生命的主耶穌，謝謝你懂得我們面對失去與離別時的眼淚，也謝謝你勝過了死亡的權勢。在我覺得已經太遲或沒有指望的地方，求你帶進你的新生命。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-45" data-week="45" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 45 週</span>
+              <span class="week-date js-only-inline" data-week-date="45"></span>
+              <span class="category-tag">先知預言</span>
+              <span class="verse-count">45 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(45)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(45, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">以賽亞書 52:13-55:13</span><span class="theme-title">｜受苦僕人與白白來買酒和奶的邀請</span></div>
+          <p class="focus-text">早在耶穌降生前七百年，以賽亞就精準預言了基督為我們受苦代罪（53 章），並發出「到水邊來」的恩典呼召（55 章）。討論：這段舊約經文如何加深你對十架的認識？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，看到七百年前先知就預言你為我們的過犯受鞭傷，我心裡充滿敬畏與感恩。謝謝你白白把恩典與生命的水賜給我，願我的意念和道路越來越靠近你的心意。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-46" data-week="46" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 46 週</span>
+              <span class="week-date js-only-inline" data-week-date="46"></span>
+              <span class="category-tag">忠心服事</span>
+              <span class="verse-count">46 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(46)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(46, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 25:1-46</span><span class="theme-title">｜警醒等候、忠心交帳與愛那微小的</span></div>
+          <p class="focus-text">耶穌用三個比喻說明如何預備迎接他再來：保持裡面有油（與神關係）、善用神託付的恩賜、照顧身邊微小困苦的人。討論：哪一個比喻對你最有提醒？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">再來的君王主耶穌，求你幫助我過著清醒又忠心的日子。教導我善用你託付給我的時間、金錢和才能，更讓我看見身邊微小有需要的人，像服事你一樣去愛他們。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-47" data-week="47" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 47 週</span>
+              <span class="week-date js-only-inline" data-week-date="47"></span>
+              <span class="category-tag">聖靈與教會</span>
+              <span class="verse-count">47 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(47)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(47, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">使徒行傳 2:1-47</span><span class="theme-title">｜五旬節聖靈降臨與初代教會的榜樣</span></div>
+          <p class="focus-text">教會誕生的那天：門徒領受聖靈的能力放膽見證，並過著「恆心遵守教訓、彼此交接、擘餅、祈禱」的溫暖群體生活。討論：我們可以怎樣打造更彼此相愛的小組或教會生活？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主啊，感謝你在五旬節賜下聖靈，建立你的教會。求你把初代教會那份單純、彼此分享、歡喜讚美和渴慕真理的心，重新放在我們當中。奉主耶穌的名禱告，阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-48" data-week="48" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 48 週</span>
+              <span class="week-date js-only-inline" data-week-date="48"></span>
+              <span class="category-tag">十架救恩</span>
+              <span class="verse-count">47 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(48)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(48, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬可福音 15:1-47</span><span class="theme-title">｜十架上的犧牲：殿裡的幔子裂為兩半</span></div>
+          <p class="focus-text">完整細讀耶穌受難的經過：他的沉默、苦難、被棄，以及死時聖殿幔子裂開——從此神與人之間再無阻隔。討論：細讀這一章時，哪個細節最觸動你的心？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">主耶穌，安靜讀完你走上十字架的過程，我深深知道你愛我到底。謝謝你為我打開了來到天父面前的道路，願我一生不輕看你用重價買贖我的恩典。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-49" data-week="49" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 49 週</span>
+              <span class="week-date js-only-inline" data-week-date="49"></span>
+              <span class="category-tag">天國比喻</span>
+              <span class="verse-count">52 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(49)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(49, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">馬太福音 13:1-52</span><span class="theme-title">｜尋見藏寶與重價珠子的天國</span></div>
+          <p class="focus-text">一次讀完七個天國比喻：神的國像微小的芥菜種慢慢長大，也像埋在地裡的珍寶，讓人甘心放下一切來換取。討論：認識神之後，什麼成了你生命中最寶貴的珍寶？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">天父，謝謝你讓我尋見基督這個無價的珍寶。有時神國的工作看似微小緩慢，但我相信你的話語正在我生命和這世界裡發芽成長。求你使我一生看重你的國度。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-50" data-week="50" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 50 週</span>
+              <span class="week-date js-only-inline" data-week-date="50"></span>
+              <span class="category-tag">復活與使命</span>
+              <span class="verse-count">53 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(50)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(50, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">路加福音 24:1-53</span><span class="theme-title">｜以馬忤斯路上的心裡火熱與大使命</span></div>
+          <p class="focus-text">復活的耶穌親自走進灰心門徒的同行中，向他們講解整本聖經都指向基督，讓他們冷掉的心重新火熱。討論：這一年共讀聖經，有沒有某個時刻也讓你「心裡火熱」？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">復活的主耶穌，謝謝你常在我們灰心迷茫時親自走近我們、與我們同行，又為我們打開明白聖經的心竅。求你使我們帶著這份復活的喜樂，成為你的見證人。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-51" data-week="51" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 51 週</span>
+              <span class="week-date js-only-inline" data-week-date="51"></span>
+              <span class="category-tag">復活盼望</span>
+              <span class="verse-count">58 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(51)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(51, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">哥林多前書 15:1-58</span><span class="theme-title">｜基督已經復活，你們的勞苦不是徒然的</span></div>
+          <p class="focus-text">全年最長的一章，卻是信仰最強壯的凱歌：因為基督真的復活，死亡失去毒鉤，我們在主裡的付出也永不落空。討論：復活的盼望如何改變我們面對衰老、死亡和努力的態度？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">戰勝死亡的主耶穌，感謝你的復活給了我們最穩固的盼望。求你讓我們務要堅固、不可動搖，常常竭力多做主工，因為知道我們在主裡一切愛的勞苦都不是徒然的。阿們。</p></div>
+        </article>
+
+        <article class="week-card" id="week-52" data-week="52" data-quarter="4">
+          <div class="week-header">
+            <div class="week-meta">
+              <span class="week-num q4-badge">第 52 週</span>
+              <span class="week-date js-only-inline" data-week-date="52"></span>
+              <span class="category-tag">永恆新天地</span>
+              <span class="verse-count">48 節</span>
+            </div>
+            <div class="week-actions js-only">
+              <button class="copy-btn" onclick="copyWeek(52)">複製經文與禱文</button>
+              <label class="check-pill"><input type="checkbox" onchange="toggleDone(52, this.checked)" /> <span>標記完成</span></label>
+            </div>
+          </div>
+          <div class="scripture-row"><span class="scripture-ref serif">啟示錄 21:1-22:21</span><span class="theme-title">｜看哪，我將一切都更新了</span></div>
+          <p class="focus-text">一年讀經的榮耀終點：不再有眼淚、死亡與悲哀，神親自與人同住，生命水白白賜給口渴的人。「主耶穌啊，我願你來！」討論：回顧這 52 週，你最感謝神哪一件事？</p>
+          <div class="prayer-box"><span class="prayer-label">建議禱文</span><p class="prayer-text">阿拉法與俄梅戛、始與終的主，謝謝你帶領我們完成這同行的 52 週。想到將來在新天新地裡你要擦去我們一切眼淚，永遠與我們同住，我們心裡就充滿盼望。願榮耀頌讚都歸給你，直到永遠，阿們！</p></div>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <p>願神的話語成為你們腳前的燈、路上的光（詩篇 119:105）。</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已複製到剪貼簿</div>
+
+  <script>
+    (function () {
+      document.documentElement.classList.add("js-enabled");
+
+      const STORAGE_KEY_DONE = "bible_plan_done_v1";
+      const STORAGE_KEY_NOTES = "bible_plan_notes_v1";
+      const STORAGE_KEY_DATE = "bible_plan_start_date_v1";
+
+      let doneMap = {};
+      let notesMap = {};
+      let startDate = "";
+      try {
+        doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || "{}");
+        notesMap = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES) || "{}");
+        startDate = localStorage.getItem(STORAGE_KEY_DATE) || "";
+      } catch (e) {}
+
+      let currentQuarter = "all";
+      let searchQuery = "";
+      let unreadOnly = false;
+
+      const cards = Array.from(document.querySelectorAll(".week-card"));
+      const banners = Array.from(document.querySelectorAll(".quarter-banner"));
+      const searchInput = document.getElementById("searchInput");
+      const startDateInput = document.getElementById("startDateInput");
+      const unreadOnlyCheckbox = document.getElementById("unreadOnlyCheckbox");
+      const heroDoneCount = document.getElementById("heroDoneCount");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      const emptyState = document.getElementById("emptyState");
+      const toastEl = document.getElementById("toast");
+
+      startDateInput.value = startDate;
+
+      // Inject notes textarea dynamically for JS environments
+      cards.forEach((card) => {
+        const week = Number(card.dataset.week);
+        const noteVal = notesMap[week] || "";
+        const notesWrap = document.createElement("div");
+        notesWrap.className = "notes-area";
+        const btn = document.createElement("button");
+        btn.className = "notes-toggle";
+        btn.type = "button";
+        btn.textContent = noteVal ? "檢視 / 編輯共讀筆記" : "+ 新增本週共讀筆記 / 代禱事項";
+        const ta = document.createElement("textarea");
+        ta.className = "notes-input" + (noteVal ? " open" : "");
+        ta.placeholder = "記錄本週討論的亮光、初信者的問題或代禱事項…";
+        ta.value = noteVal;
+        btn.addEventListener("click", () => {
+          ta.classList.toggle("open");
+          if (ta.classList.contains("open")) ta.focus();
+        });
+        ta.addEventListener("input", () => {
+          try {
+            if (ta.value.trim()) notesMap[week] = ta.value;
+            else delete notesMap[week];
+            localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notesMap));
+          } catch (e) {}
+        });
+        notesWrap.appendChild(btn);
+        notesWrap.appendChild(ta);
+        card.appendChild(notesWrap);
+      });
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      function formatWeekDate(weekNum) {
+        if (!startDate) return "";
+        const base = new Date(startDate + "T00:00:00");
+        if (isNaN(base.getTime())) return "";
+        const d = new Date(base);
+        d.setDate(base.getDate() + (weekNum - 1) * 7);
+        const end = new Date(d);
+        end.setDate(d.getDate() + 6);
+        const fmt = (dt) => `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, "0")}/${String(dt.getDate()).padStart(2, "0")}`;
+        return `${fmt(d)} – ${String(end.getMonth() + 1).padStart(2, "0")}/${String(end.getDate()).padStart(2, "0")}`;
+      }
+
+      function syncDates() {
+        document.querySelectorAll("[data-week-date]").forEach((el) => {
+          el.textContent = formatWeekDate(Number(el.dataset.weekDate));
+        });
+      }
+
+      function syncDoneUI() {
+        let count = 0;
+        cards.forEach((card) => {
+          const week = Number(card.dataset.week);
+          const isDone = !!doneMap[week];
+          if (isDone) count++;
+          card.classList.toggle("done", isDone);
+          const cb = card.querySelector('input[type="checkbox"]');
+          const labelSpan = card.querySelector(".check-pill span");
+          if (cb) cb.checked = isDone;
+          if (labelSpan) labelSpan.textContent = isDone ? "已完成" : "標記完成";
+        });
+        const pct = Math.round((count / cards.length) * 100);
+        heroDoneCount.textContent = `${count} / 52 週`;
+        progressFill.style.width = `${pct}%`;
+        progressText.textContent = `${count}/52 (${pct}%)`;
+      }
+
+      function applyFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        const visibleByQuarter = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        let totalVisible = 0;
+
+        cards.forEach((card) => {
+          const week = Number(card.dataset.week);
+          const quarter = card.dataset.quarter;
+          let show = true;
+          if (currentQuarter !== "all" && quarter !== currentQuarter) show = false;
+          if (show && unreadOnly && doneMap[week]) show = false;
+          if (show && q && !card.textContent.toLowerCase().includes(q)) show = false;
+
+          card.classList.toggle("is-hidden", !show);
+          if (show) {
+            visibleByQuarter[quarter]++;
+            totalVisible++;
+          }
+        });
+
+        banners.forEach((b) => {
+          const qb = b.dataset.quarterBanner;
+          b.style.display = visibleByQuarter[qb] > 0 ? "" : "none";
+        });
+        emptyState.style.display = totalVisible === 0 ? "block" : "none";
+      }
+
+      window.toggleDone = function (weekNum, checked) {
+        if (checked) doneMap[weekNum] = true;
+        else delete doneMap[weekNum];
+        try { localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(doneMap)); } catch (e) {}
+        syncDoneUI();
+        applyFilters();
+      };
+
+      window.copyWeek = function (weekNum) {
+        const card = document.getElementById(`week-${weekNum}`);
+        if (!card) return;
+        const ref = card.querySelector(".scripture-ref").textContent;
+        const theme = card.querySelector(".theme-title").textContent.replace(/^｜/, "");
+        const focus = card.querySelector(".focus-text").textContent;
+        const prayer = card.querySelector(".prayer-text").textContent;
+        const dateStr = formatWeekDate(weekNum);
+        const text = [
+          `【第 ${weekNum} 週讀經與禱告】${dateStr ? `（${dateStr}）` : ""}`,
+          `經文：${ref}`,
+          `主題：${theme}`,
+          `共讀提示：${focus}`,
+          `建議禱文：${prayer}`
+        ].join("\n");
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`已複製第 ${weekNum} 週讀經與禱文`));
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = text;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          showToast(`已複製第 ${weekNum} 週讀經與禱文`);
+        }
+      };
+
+      document.getElementById("quarterTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        currentQuarter = btn.dataset.quarter;
+        document.querySelectorAll("#quarterTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyFilters();
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        applyFilters();
+      });
+
+      unreadOnlyCheckbox.addEventListener("change", (e) => {
+        unreadOnly = e.target.checked;
+        applyFilters();
+      });
+
+      startDateInput.addEventListener("change", (e) => {
+        startDate = e.target.value;
+        try { localStorage.setItem(STORAGE_KEY_DATE, startDate); } catch (e) {}
+        syncDates();
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        if (!confirm("確定要清除所有已完成勾選與共讀筆記嗎？")) return;
+        doneMap = {};
+        notesMap = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY_DONE);
+          localStorage.removeItem(STORAGE_KEY_NOTES);
+        } catch (e) {}
+        document.querySelectorAll(".notes-input").forEach((ta) => {
+          ta.value = "";
+          ta.classList.remove("open");
+        });
+        syncDoneUI();
+        applyFilters();
+        showToast("已重設所有讀經進度");
+      });
+
+      syncDates();
+      syncDoneUI();
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
